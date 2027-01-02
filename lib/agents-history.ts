@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
-import { publishJobFile, syncDirectory } from "./durable-job-file.ts";
+import { heldByReader, publishJobFile, syncDirectory } from "./durable-job-file.ts";
 import { forgetJobCheckpoint, jobKey } from "./child-job-checkpoint.ts";
+import { existsSync } from "node:fs";
 import { lstat, mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { emptyThread, isFinished, TASK_STATUS, type TaskRecord, type TaskThread } from "./agents-protocol.ts";
@@ -81,8 +82,7 @@ async function replaceFile(temp: string, target: string): Promise<void> {
 		try {
 			return await rename(temp, target);
 		} catch (error) {
-			const code = (error as NodeJS.ErrnoException).code;
-			if (process.platform !== "win32" || attempt === 40 || (code !== "EPERM" && code !== "EACCES" && code !== "EBUSY")) throw error;
+			if (attempt === 40 || !heldByReader(error)) throw error;
 			await new Promise((resolve) => setTimeout(resolve, 50));
 		}
 	}
@@ -119,6 +119,13 @@ export function saveJobLaunch(dir: string, task: TaskRecord, thread: TaskThread)
 	publishJobFile(join(dir, task.id + ".history"), text);
 	const { id, createdAt, parentSessionId } = task;
 	publishJobFile(join(dir, id + ".recovery"), JSON.stringify({ id, createdAt, parentSessionId, key: jobKey(task) }));
+}
+
+// The host records a task when it admits it. Writing that record again before
+// the launch adds nothing, and fails on Windows while somebody is reading it.
+// The recovery binding is published last, so its presence means all are there.
+export function ensureJobLaunch(dir: string, task: TaskRecord, thread: TaskThread): void {
+	if (!existsSync(join(dir, task.id + ".recovery"))) saveJobLaunch(dir, task, thread);
 }
 
 function serialize(task: TaskRecord, thread: TaskThread): string {
