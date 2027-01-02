@@ -249,6 +249,7 @@ test("the header is a newer-schema tripwire against the verified bundled schema,
 	assert.equal(shell.bundledEngramSchema("3.7.2"), 1);
 	assert.equal(shell.bundledEngramSchema("3.9.0"), 1);
 	assert.equal(shell.bundledEngramSchema("3.10.0"), 1);
+	assert.equal(shell.bundledEngramSchema("3.11.0"), 1);
 	assert.equal(shell.bundledEngramSchema("3.3.3"), undefined);
 	for (const userVersion of [0, 1]) assert.equal(shell.engramHeaderAllows(userVersion, 1), true, String(userVersion));
 	assert.equal(shell.engramHeaderAllows(2, 1), false);
@@ -266,10 +267,11 @@ const CONTRACT_370 = "0af9af176928e98562ab1396d3196efe582dd5d1c5d2c5f8f546ab4ed6
 const CONTRACT_372 = "0af9af176928e98562ab1396d3196efe582dd5d1c5d2c5f8f546ab4ed609810f";
 const CONTRACT_390 = "0af9af176928e98562ab1396d3196efe582dd5d1c5d2c5f8f546ab4ed609810f";
 const CONTRACT_3100 = "0af9af176928e98562ab1396d3196efe582dd5d1c5d2c5f8f546ab4ed609810f";
+const CONTRACT_3110 = "0af9af176928e98562ab1396d3196efe582dd5d1c5d2c5f8f546ab4ed609810f";
 const RUNTIME_CONTRACT = { contract_id: "engram.pi-http-runtime/v1", revision: 1, digest: CONTRACT_370 };
 
-test("the bundled core contract table holds exactly the five verified release digests", () => {
-	assert.deepEqual([shell.bundledEngramContract("3.5.2"), shell.bundledEngramContract("3.7.0"), shell.bundledEngramContract("3.7.2"), shell.bundledEngramContract("3.9.0"), shell.bundledEngramContract("3.10.0")], [CONTRACT_352, CONTRACT_370, CONTRACT_372, CONTRACT_390, CONTRACT_3100]);
+test("the bundled core contract table holds exactly the six verified release digests", () => {
+	assert.deepEqual([shell.bundledEngramContract("3.5.2"), shell.bundledEngramContract("3.7.0"), shell.bundledEngramContract("3.7.2"), shell.bundledEngramContract("3.9.0"), shell.bundledEngramContract("3.10.0"), shell.bundledEngramContract("3.11.0")], [CONTRACT_352, CONTRACT_370, CONTRACT_372, CONTRACT_390, CONTRACT_3100, CONTRACT_3110]);
 	for (const version of ["3.3.2", "3.4.0", "3.6.9", "9.9.9", ""]) assert.equal(shell.bundledEngramContract(version), undefined, version);
 	// The provenance stays named in the source: read from GET /runtime-contract
 	// of the real release binaries during development, and the 3.5.2 windows
