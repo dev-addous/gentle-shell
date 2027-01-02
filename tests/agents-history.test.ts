@@ -1,3 +1,5 @@
+import { spawn } from "node:child_process";
+import { once } from "node:events";
 import fs from "node:fs";
 import promises from "node:fs/promises";
 import { syncBuiltinESMExports } from "node:module";
@@ -7,7 +9,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { after } from "node:test";
 import { checkpointJobs, jobKey, prepareJobCheckpoint, readJobCheckpoint } from "../lib/child-job-checkpoint.ts";
-import { historyDir, loadHistory, loadStoredTask, pruneHistory, saveJobLaunch, saveTask } from "../lib/agents-history.ts";
+import { ensureJobLaunch, historyDir, loadHistory, loadStoredTask, pruneHistory, saveJobLaunch, saveTask } from "../lib/agents-history.ts";
 import { applyTaskEvent, emptyThread, TASK_EVENT, TASK_STATUS, TaskStore, type TaskRecord } from "../lib/agents-protocol.ts";
 
 // Gentle Agents history: JSON per task, async, lazy, pruned by count.
@@ -151,6 +153,31 @@ test("durable job: recovery fences surviving children and retries transient read
 	assert.deepEqual(readJobCheckpoint(folder, record, true), state);
 	assert.throws(() => checkpointJobs(folder, key, { running: 2, pending: true }));
 	assert.deepEqual(readJobCheckpoint(folder, record, true), state);
+});
+
+test("durable job: a launch record interrupted halfway is completed before the launch", () => {
+	const folder = join(root, "half-recorded");
+	const record = task("half", 1);
+	saveJobLaunch(folder, record, emptyThread());
+	rmSync(join(folder, "half.history"));
+	rmSync(join(folder, "half.recovery"));
+	ensureJobLaunch(folder, record, emptyThread());
+	assert.deepEqual(readdirSync(folder).sort(), ["half.history", "half.json", "half.recovery"]);
+});
+
+test("durable job: a reservation waits for another process that is reading it", async () => {
+	const folder = join(root, "read-while-reserved");
+	const record = task("read", 1);
+	const key = prepareJobCheckpoint(folder, record);
+	const hold = 'const fs = require("node:fs"); const fd = fs.openSync(process.argv[1], "r"); setTimeout(() => fs.closeSync(fd), 50); fs.writeSync(1, "open");';
+	const reader = spawn(process.execPath, ["-e", hold, join(folder, `${key}.jobs`)], { stdio: ["ignore", "pipe", "inherit"] });
+	const exited = once(reader, "exit");
+	await once(reader.stdout, "data");
+	const state = { running: 1, pending: true, jobs: ["job-1 (gh)"] };
+	checkpointJobs(folder, key, state);
+	await exited;
+	assert.deepEqual(readJobCheckpoint(folder, record), state);
+	assert.ok(!readdirSync(folder).some(name => name.endsWith(".tmp")));
 });
 
 test("durable job: reject foreign or invalid evidence and remove it after terminal persistence", async () => {
