@@ -22,7 +22,7 @@ env:
     tests/orchestrator-fallback.test.ts
     tests/gentle-agents.test.ts tests/background-subagents-default-mode.test.ts
     tests/agents-runtime-stress.test.ts tests/agents-runner-drain.test.ts
-    tests/structured-writer-surfaces.test.ts
+    tests/structured-writer-surfaces.test.ts tests/agents-history.test.ts
   INSTALLER_TESTS: >-
     tests/install-wizard.test.ts
     tests/installer-server.test.ts
