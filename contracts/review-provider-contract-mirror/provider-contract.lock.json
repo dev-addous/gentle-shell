@@ -4,13 +4,13 @@
   "contract_semver": "1.9.0",
   "source": {
     "kind": "archive",
-    "archive_sha256": "9777969a4faf684a54e5ef21c33bd5f1860caa5fc41be87817238fb77f684b70"
+    "archive_sha256": "6255a8b93c2fe398d04595ea9d7b580b4edb1dae139e794f66fafa57ff573d73"
   },
-  "tree_sha256": "58786604442fa2d5830979ac84b8ba3cde62a60ba76ca3157d0eb2293ac546b6",
+  "tree_sha256": "ccad015aa3f148e342f9968e35c1f3c6ee89938d1d1330002c2313b4c6afc9fb",
   "entries": {
     "README.md": "3a655c2f19aee02636da062f0cae7a189b7e5f691c8ba8010f2ed50e5d8e8d70",
-    "manifest.json": "b185abfcb14932cb3499a0b9ea208c860112f81202634779976f1710b2dfe5fd",
-    "orchestration/pi.md": "6a3fe645dfffad8369d57a397edfa5a2db6bcf9aa5c8d8504a22855b1bb63b13",
+    "manifest.json": "6023dcbb3b2002aa8cc651cfddfc7aa7f46d3f66be37ef04554c03f56db502be",
+    "orchestration/pi.md": "106e68a0be7b34e6b380d90a512e4f8f7bcadad1387b59e0e7bfc660e61fe154",
     "routing/pi.md": "7e69f74629cfb1c7e893a045010a3929d86fbc86b9ca4a3486e4beda45cc1b50",
     "schemas/lens.schema.json": "fb4b03ef18925c0ad9e804ecea50c30037fa9cb947a7e45ffa8fe0d6693177ab",
     "schemas/refuter.schema.json": "36f8267c6c3f04600b8f1cb77df70d90858611af822cc81922efd6b3502fb646",
@@ -20,7 +20,7 @@
     "vectors/targeted-validator.json": "7b5a5165e3a913863fb98d2ba5387811860c21333b5c37e6ed3b4e0d121cf2fa"
   },
   "generated": {
-    "generated/provider-capabilities.baseline.json": "f43f1be6909da23093993cac8c1175f59b7a0dc0b87334800a55045e95da5f64",
+    "generated/provider-capabilities.baseline.json": "25dc406636df387f91ca57194ffa563e7c163ce9a3d41c5598d830acd17ff22d",
     "generated/provider-roles.baseline.json": "d8bed24edafcff9dbdbe96a8b72856b92fd9e03de6aa204df59593f19170a001"
   },
   "runtimes": [
