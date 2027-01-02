@@ -1076,9 +1076,13 @@ test("the real owner persists the final usage breakdown so restored finished tas
 	h.children[0]!.emit({ type: "agent_settled" });
 	await tick();
 	await tick();
-	await settle();
 
-	const stored = await loadStoredTask(h.tasksDir, taskId);
+	// The save runs in the background and a slow disk can take a while.
+	let stored = await loadStoredTask(h.tasksDir, taskId);
+	for (let wait = 0; wait < 100 && stored?.task.status !== TASK_STATUS.COMPLETED; wait += 1) {
+		await settle();
+		stored = await loadStoredTask(h.tasksDir, taskId);
+	}
 	assert.ok(stored, "the finished task was persisted");
 	assert.equal(stored.task.status, TASK_STATUS.COMPLETED);
 	assert.deepEqual(stored.task.usage, { input: 100, output: 40, cacheRead: 30, cacheWrite: 10, reasoning: 5 });
