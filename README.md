@@ -339,7 +339,7 @@ The Status panel has a **Jobs** section with each running job's description. Whe
 
 <p align="center"><sub>A real session: the agent fixes <code>src/timer.js</code>, runs the tests and reports, while the sidebar tracks the files and changes.</sub></p>
 
-The Gentle Shell app ([gentle-shell-gpui](https://github.com/Gentleman-Programming/gentle-shell-gpui)) is Gentle Shell in a native window, built in Rust with [GPUI](https://gpui.rs): your agents, terminals, files and previews in one desktop app for macOS, Windows and Linux. It does not reimplement Gentle Shell: each tab runs `gentle-shell --mode rpc`, so el Gentleman, ODD, Gentle Agents, permissions, Engram memory, review, skills and every extension work as they do in the terminal.
+The Gentle Shell app ([gentle-shell-gpui](https://github.com/Gentleman-Programming/gentle-shell-gpui)) is Gentle Shell in a native window, built in Rust with [GPUI](https://gpui.rs): your agents, terminals, files and previews in one desktop app for macOS, Windows and Linux. It does not reimplement Gentle Shell: each agent tab runs your own Claude Code or Antigravity, or `gentle-shell --mode rpc`, so there el Gentleman, ODD, Gentle Agents, permissions, Engram memory, review, skills and every extension work as they do in the terminal.
 
 - **Workspaces, tabs and tiling panes**: one workspace per project, with agent, terminal and file panes side by side; agents in other workspaces keep running while you switch.
 - **A chat built for agents**: tool calls, diffs and subagents as cards that expand, with the model, effort and cost in the composer.
@@ -350,7 +350,7 @@ The Gentle Shell app ([gentle-shell-gpui](https://github.com/Gentleman-Programmi
 
 | Your computer | Download | Then |
 | --- | --- | --- |
-| **macOS** | `gentle-shell-gpui-<version>-macos-aarch64.dmg` (Apple silicon) or `…-macos-x86_64.dmg` (Intel) | Open it and drag **Gentle Shell** onto **Applications**. The app is not notarized, so the first launch is blocked: right-click the app → **Open** → **Open**. |
+| **macOS** | `gentle-shell-gpui-<version>-macos-aarch64.dmg` (Apple silicon) or `…-macos-x86_64.dmg` (Intel) | Open it and drag **Gentle Shell** onto **Applications**. The app is not notarized, so the first launch is blocked: right-click the app → **Open** → **Open**, or on newer macOS System Settings → Privacy & Security → **Open Anyway**. |
 | **Windows** | `gentle-shell-gpui-<version>-windows-x86_64-setup.exe` | Run it; it installs for your user only, without admin rights. If SmartScreen warns: **More info** → **Run anyway**. |
 | **Linux** | `gentle-shell-gpui-<version>-linux-x86_64.tar.gz` | Extract it and run `gentle-shell-gpui-<version>/gentle-shell-gpui`. It needs WebKitGTK 4.1 (`libwebkit2gtk-4.1-0` on Debian or Ubuntu). |
 
@@ -502,7 +502,7 @@ NaN defaults Hy4 to `low` only if the API request omits `reasoning_effort`; an e
 
 ## Get started
 
-> ℹ️ **Naming transition:** The product is called `gentle-shell`; the current npm package and repository remain `gentle-pi` until migration.
+> ℹ️ **Naming transition:** The product is called `gentle-shell`; the npm package remains `gentle-pi` until migration.
 
 **Which path is for me?**
 
@@ -581,7 +581,7 @@ Details: **[installation wizard](docs/install-wizard.md)**.
 
 ### Path A: standalone `gentle-shell` (recommended, no pi changes)
 
-`gentle-shell` opens Pi with the Gentle Shell package loaded, without installing it into your pi agent or editing its `settings.json`. It requires Pi 1.2.0 or newer.
+`gentle-shell` opens Pi with the Gentle Shell package loaded, without installing it into your pi agent or editing its `settings.json`. It requires Pi 1.2.0 or newer and Node.js 22.19 or a later 22.x, or 23.6 or newer; Windows also needs Go 1.25.10 or newer.
 
 ```bash
 npm i -g gentle-pi
@@ -592,6 +592,8 @@ gentle-shell
 # Reuse your pi sign-ins, models and chats instead
 gentle-shell --link
 ```
+
+Once it opens, run `/login` to sign in to a provider, then `/model` to choose a model.
 
 `gentle-shell` alone starts in its own home, `~/.gentle-shell/agent`, keeps its settings in `~/.gentle-shell/gentle-ai` (copied once from `~/.pi/gentle-ai` on the first launch that needs it), and sets that home up on first run — no separate step. Gentle Shell keeps its own home with the Gentle AI companion packages and no conflicting plugins; gentle-pi itself always stays this launcher's own copy, never one installed into the home; your pi install is untouched. That home also defaults to the Gentleman-Cute theme unless you set your own. `gentle-shell --link` reuses `~/.pi/agent` as-is, is never auto-provisioned, and never has its theme touched.
 

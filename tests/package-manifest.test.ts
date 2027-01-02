@@ -141,7 +141,7 @@ test("technical reference declares the tested Pi minimum required for agent_sett
 	for (const path of ["docs/readme-reference.md", "docs/gentle-shell.md"]) {
 		const source = readFileSync(join(PACKAGE_ROOT, path), "utf8");
 		assert.match(source, /Pi 1\.2\.0 or newer/, path);
-		assert.match(source, /open `>=1\.0\.0` development range/, path);
+		assert.match(source, /open `>=1\.2\.0` development range/, path);
 		assert.doesNotMatch(source, /development tests pin Pi/, path);
 		// Docs name exactly the audited Vim editor releases, never a future one.
 		const auditedReleases = new Intl.ListFormat("en", { style: "long", type: "conjunction" })
