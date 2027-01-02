@@ -262,7 +262,7 @@ This checkout declares `gentle-pi` `5.8.0` in [`package.json`](../package.json),
 
 ### Pi compatibility
 
-The current package requires Pi 1.2.0 or newer and Node `^22.19.0 || >=23.6.0` (22.19.0 or a later 22.x release, or 23.6.0 or newer; Node 23.0–23.5 are not supported). Development tests resolve Pi through the open `>=1.0.0` development range. The private Vim editor adapter admits only the audited Pi `0.99.1`, `0.99.2`, `1.0.0`, `1.1.0`, `1.2.0`, `1.3.0`, `1.4.0`, `1.5.0`, `1.5.1`, `1.5.2`, `1.6.0`, `1.6.1`, `1.7.0`, and `1.8.0` releases; any other release keeps ordinary prompt editing until its editor is audited. Use the latest Pi release; gentle-pi does not update your installed Pi automatically. Children, including any `GENTLE_PI_AGENTS_PI` override, must emit `agent_settled`: `agent_end` records a run's output but is not completion because retries or queued continuations may follow.
+The current package requires Pi 1.2.0 or newer and Node `^22.19.0 || >=23.6.0` (22.19.0 or a later 22.x release, or 23.6.0 or newer; Node 23.0–23.5 are not supported). Development tests resolve Pi through the open `>=1.2.0` development range. The private Vim editor adapter admits only the audited Pi `0.99.1`, `0.99.2`, `1.0.0`, `1.1.0`, `1.2.0`, `1.3.0`, `1.4.0`, `1.5.0`, `1.5.1`, `1.5.2`, `1.6.0`, `1.6.1`, `1.7.0`, and `1.8.0` releases; any other release keeps ordinary prompt editing until its editor is audited. Use the latest Pi release; gentle-pi does not update your installed Pi automatically. Children, including any `GENTLE_PI_AGENTS_PI` override, must emit `agent_settled`: `agent_end` records a run's output but is not completion because retries or queued continuations may follow.
 
 On Windows x64 with Node 24.18.0, the runner starts RPC children using the current `node.exe` with `--wasm-caching-timeout-ms=0` to mitigate a shutdown assertion that can coincide with background WebAssembly compilation. The internal cause is not established. This changes V8 cache scheduling for the child, not the cleanup deadline. Explicit Node cache timeout options before the entry script take precedence. Arguments passed to the script do not disable the mitigation. Other runtimes and custom executables are not modified. Node 24.19–24.23, Node 25.x and Windows ARM64 were not measured and are outside this mitigation.
 
@@ -293,7 +293,6 @@ gentle-shell install npm:pi-intercom
 gentle-shell install npm:gentle-engram
 gentle-shell install npm:pi-web-access
 gentle-shell install npm:pi-lens
-gentle-shell install npm:@juicesharp/rpiv-ask-user-question
 ```
 
 `--link` before the subcommand (for example `gentle-shell --link install npm:pi-intercom`) targets `~/.pi/agent` instead of the isolated home.
@@ -305,7 +304,6 @@ pi install npm:pi-intercom
 pi install npm:gentle-engram
 pi install npm:pi-web-access
 pi install npm:pi-lens
-pi install npm:@juicesharp/rpiv-ask-user-question
 ```
 
 Then start Pi in a project:
@@ -1677,14 +1675,19 @@ Use it when you want skills available normally but do not want Gentle AI to refr
 - `gentle-ai` — harness discipline for controlled Pi work.
 - `gentle-ai-branch-pr` — issue-first PR preparation.
 - `gentle-ai-chained-pr` — split oversized changes into reviewable PR chains.
-- `work-unit-commits` — commits as reviewable work units.
+- `gentle-ai-work-unit-commits` — commits as reviewable work units.
 - `gentle-ai-judgment-day` — blind dual review, fixes, and re-judgment.
-- `cognitive-doc-design` — documentation that reduces cognitive load.
-- `comment-writer` — concise, warm, postable collaboration comments.
+- `gentle-ai-cognitive-doc-design` — documentation that reduces cognitive load.
+- `gentle-ai-comment-writer` — concise, warm, postable collaboration comments.
 - `gentle-ai-issue-creation` — issue workflow with checks before creation.
 - `gentle-ai-skill-creator` — create LLM-first skills with valid frontmatter.
 - `gentle-ai-skill-improver` — audit and upgrade existing LLM-first skills.
 - `gentle-ai-provider-defect-report` — consented, privacy-scrubbed reporting of a Gentle AI provider defect, loaded only when a Gentle AI invocation produced the failure.
+- `gentle-design` — HTML design directions, mockups and artboards in `design/<slug>/`, and design system sync.
+- `gentle-ui-design` — usable web and product interfaces: shaping, implementing or critiquing them.
+- `gentle-ai-tui-design` — design, review and refine terminal interfaces with visual proof.
+- `gentle-ai-rdd-defect-workflow` — fixing RDD defects (review authority, receipts, recovery, delivery gate), not using or toggling RDD.
+- `gentle-ai-skill-registry` — index the available skills by trigger and path after skill changes.
 
 ## Memory
 
